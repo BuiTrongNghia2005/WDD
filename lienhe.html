@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Liên hệ - ManhDuy Auto</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header, footer {
+      background-color: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .contact-box {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      width: 400px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .contact-box h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .contact-box .info {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .contact-box input, .contact-box textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .contact-box button {
+      background-color: #10b981;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .contact-box button:hover {
+      opacity: 0.9;
+    }
+
+    /* Chatbot Styles */
+    #chatbot-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #10b981;
+      color: white;
+      padding: 14px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+
+    #chatbot-box {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 280px;
+      height: 360px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    #chatbot-header {
+      background-color: #1f2937;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #chatbot-messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+
+    #chatbot-input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    #chatbot-input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    #send-btn {
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .bot, .user {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .bot {
+      background-color: #f1f1f1;
+      text-align: left;
+    }
+
+    .user {
+      background-color: #d1fae5;
+      text-align: right;
+    }
+    footer {
+      background-color: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    .footer-info {
+      margin-bottom: 10px;
+    }
+
+    .footer-social a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      color: #10b981;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ManhDuy Auto</h1>
+    <nav>
+      <a href="trangchu.html">Trang chủ</a>
+      <a href="gioithieu.html">Giới thiệu</a>
+      <a href="sanpham.html">Sản phẩm</a>
+      <a href="lienhe.html">Liên hệ</a>
+    </nav>
+    <div class="user-menu">
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <!-- Giỏ hàng -->
+        <div class="cart-icon" onclick="window.location.href='giohang.html'" title="Giỏ hàng" style="font-size: 20px; cursor: pointer;">🛒</div>
+
+        <!-- Tên người dùng -->
+        <div class="user-name" onclick="toggleLogout()">
+          <i class="fas fa-user-circle"></i>
+          <span id="usernameDisplay">Hội viên</span>
+        </div>
+      </div>
+
+      <!-- Dropdown đăng xuất -->
+      <div id="logoutMenu" class="logout-dropdown">
+        <a href="#" onclick="logout()">Đăng xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contact-box">
+      <h2>Liên hệ với chúng tôi</h2>
+      <div class="info">
+        <p>📞 Số điện thoại: <strong>0866684567</strong></p>
+        <p>📧 Gmail: <strong>manhduyauto@gmail.com</strong></p>
+        <p>📍 Địa chỉ: <strong>Hatecoxuanphuong, Hà Nội</strong></p>
+      </div>
+      <form>
+        <input type="text" placeholder="Họ và tên" required />
+        <input type="email" placeholder="Email" required />
+        <input type="text" placeholder="Số điện thoại" required />
+        <textarea placeholder="Nội dung liên hệ" style="resize: none" rows="4"></textarea>
+        <button type="submit">Gửi liên hệ</button>
+      </form>
+    </div>
+  </main>
+
+ <footer>
+    <div class="footer-info">
+      📞 Số điện thoại: <a href="tel:0866684567" style="color: white; text-decoration: none;">0866684567</a><br>
+      📧 Gmail: <a href="mailto:manhduyauto@gmail.com" style="color: white; text-decoration: none;">hainamauto@gmail.com</a><br>
+      Địa chỉ: Hateco Xuan Phuong, Hà Nội
+    </div>
+    <div class="footer-social">
+      <a href="https://zalo.me/0866684567" target="_blank" title="Zalo"><i class="fab fa-zalo"></i></a>
+      <a href="https://facebook.com/manhduyauto" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    &copy; 2025 ManhDuy Auto. All rights reserved.
+  </footer>
+
+  <!-- Chatbot Mini -->
+  <div id="chatbot-toggle">💬</div>
+  <div id="chatbot-box">
+    <div id="chatbot-header">Hỗ trợ <span id="close-chat" style="cursor:pointer;">✖</span></div>
+    <div id="chatbot-messages"></div>
+    <div id="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Nhập câu hỏi...">
+      <button id="send-btn">Gửi</button>
+    </div>
+  </div>
+
+  <!-- Chatbot Logic -->
+  <!-- Chatbot Logic -->
+<script>
+  const chatbotToggle = document.getElementById("chatbot-toggle");
+  const chatbotBox = document.getElementById("chatbot-box");
+  const closeChat = document.getElementById("close-chat");
+  const sendBtn = document.getElementById("send-btn");
+  const inputField = document.getElementById("chatbot-input");
+  const messageBox = document.getElementById("chatbot-messages");
+
+  const responses = {
+    "giờ mở cửa": "Chúng tôi mở cửa từ 8h00 - 17h30 từ thứ 2 đến thứ 7.",
+    "liên hệ": "Bạn có thể liên hệ qua số 0866688868 hoặc email: hainamauto@gmail.com",
+    "địa chỉ": "Địa chỉ của chúng tôi là 68 Võ Văn Kiệt, Quang Minh, Mê Linh, Hà Nội.",
+    "sedan": "Xe sedan là xe 4 cửa, 5 chỗ, gầm thấp, thích hợp đi đô thị.",
+    "sản phẩm": "Chúng tôi có các dòng xe: Sedan, SUV, Hatchback, Bán tải, Crossover, Coupe...",
+    "hỗ trợ": "Bạn cần hỗ trợ kỹ thuật, bảo hành hay tư vấn sản phẩm ạ?"
+  };
+
+  function addMessage(content, sender) {
+    const div = document.createElement("div");
+    div.className = sender;
+    div.textContent = content;
+    messageBox.appendChild(div);
+    messageBox.scrollTop = messageBox.scrollHeight;
+  }
+
+  function handleResponse(input) {
+    addMessage(input, "user");
+    inputField.value = "";
+
+    let reply = "Xin lỗi, tôi chưa hiểu câu hỏi. Bạn có thể hỏi lại cụ thể hơn.";
+    const lower = input.toLowerCase();
+    for (let key in responses) {
+      if (lower.includes(key)) {
+        reply = responses[key];
+        break;
+      }
+    }
+
+    setTimeout(() => addMessage(reply, "bot"), 400);
+  }
+
+  sendBtn.addEventListener("click", () => {
+    const userInput = inputField.value.trim();
+    if (!userInput) return;
+    handleResponse(userInput);
+  });
+
+  inputField.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendBtn.click();
+  });
+
+  chatbotToggle.addEventListener("click", () => {
+    chatbotBox.style.display = chatbotBox.style.display === "none" ? "flex" : "none";
+  });
+
+  closeChat.addEventListener("click", () => {
+    chatbotBox.style.display = "none";
+  });
+
+  // Gợi ý câu hỏi
+  const suggestOptions = [
+    "Giờ mở cửa",
+    "Liên hệ",
+    "Địa chỉ",
+    "Sản phẩm",
+    "Sedan là gì?",
+    "Tư vấn hỗ trợ"
+  ];
+
+  const suggestArea = document.createElement("div");
+  suggestArea.style.padding = "8px";
+  suggestArea.style.borderTop = "1px solid #eee";
+  suggestArea.style.display = "flex";
+  suggestArea.style.flexWrap = "wrap";
+  suggestArea.style.gap = "5px";
+  suggestArea.style.justifyContent = "center";
+  suggestArea.style.background = "#f9f9f9";
+
+  suggestOptions.forEach(text => {
+    const btn = document.createElement("button");
+    btn.textContent = text;
+    btn.style.padding = "5px 10px";
+    btn.style.border = "1px solid #ccc";
+    btn.style.borderRadius = "5px";
+    btn.style.backgroundColor = "#fff";
+    btn.style.cursor = "pointer";
+    btn.style.fontSize = "12px";
+    btn.addEventListener("click", () => handleResponse(text));
+    suggestArea.appendChild(btn);
+  });
+
+  chatbotBox.appendChild(suggestArea);
+</script>
+<script src="auth.js"></script>
+  <script>
+    requireLogin();
+    window.onload = showLoggedInUser;
+  </script>
+</body>
+</html>

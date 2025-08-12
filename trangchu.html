@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trang chủ - ManhDuy Auto</title>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #1f2937;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .search-bar {
+      margin-top: 15px;
+    }
+
+    .user-menu {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: inline-block;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .user-name {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      gap: 8px;
+    }
+
+    .user-name i {
+      font-size: 18px;
+    }
+
+    .swiper {
+      width: 100%;
+      height: 100vh;
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .featured-cars {
+      background-color: white;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      max-width: 1200px;
+      text-align: center;
+    }
+
+    .featured-cars h2 {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .featured-cars .car-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .featured-cars .car {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      width: 260px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .featured-cars .car:hover {
+      transform: scale(1.05);
+    }
+
+    .featured-cars .car img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .featured-cars .car h3 {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #1f2937;
+    }
+
+    .featured-cars .car p {
+      margin-top: 5px;
+      color: #666;
+    }
+
+    footer {
+      background-color: #1f2937;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .footer-col {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-col h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .footer-socials {
+      margin-bottom: 15px;
+    }
+
+    .footer-socials a {
+      margin: 0 10px;
+    }
+
+    .footer-icon {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+    }
+
+    .footer-hotline {
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .logout-dropdown {
+      display: none;
+      position: absolute;
+      top: 35px;
+      right: 0;
+      background-color: #fff;
+      color: black;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .logout-dropdown a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .logout-dropdown a:hover {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ManhDuy Auto</h1>
+    <nav>
+      <a href="trangchu.html">Trang chủ</a>
+      <a href="gioithieu.html">Giới thiệu</a>
+      <a href="sanpham.html">Sản phẩm</a>
+      <a href="lienhe.html">Liên hệ</a>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên hoặc loại xe..." style="padding: 8px; width: 250px; border-radius: 4px; border: none;">
+      <button onclick="searchProduct()" style="padding: 8px 12px; border: none; border-radius: 4px; background-color: #10b981; color: white; font-weight: bold;">Tìm kiếm</button>
+    </div>
+    <div class="user-menu">
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <!-- Giỏ hàng -->
+        <div class="cart-icon" onclick="window.location.href='giohang.html'" title="Giỏ hàng" style="font-size: 20px; cursor: pointer;">🛒</div>
+
+        <!-- Tên người dùng -->
+        <div class="user-name" onclick="toggleLogout()">
+          <i class="fa-solid fa-circle-user">👤</i>
+          <span id="usernameDisplay">Hội viên</span>
+        </div>
+      </div>
+
+      <!-- Dropdown đăng xuất -->
+      <div id="logoutMenu" class="logout-dropdown">
+        <a href="#" onclick="logout()">Đăng xuất</a>
+      </div>
+    </div>
+
+  </header>
+
+  <section>
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="https://bmwvietnam.com.vn/wp-content/uploads/2023/11/P90523416_lowRes_the-bmw-i7-m70-xdriv-2048x1367.jpg" alt="BMW i7" />
+        </div>
+        <div class="swiper-slide">
+          <img src="https://img.sm360.ca/images/article/bweb-honda-de-laval/135293//2025-honda-accord-hybride-1-1731427909797.jpg" alt="Honda Accord Hybrid" />
+        </div>
+        <div class="swiper-slide">
+          <img src="https://xehay.vn/uploads/images/2022/4/04/xehay-civic-30062022-4_result.jpg" alt="Honda Civic">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://static3.toyotabharat.com/images/showroom/new-camry/camry-header.jpg" alt="toyota camry">
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <!-- Phần các dòng xe đáng chú ý -->
+  <section class="featured-cars">
+    <h2>Các Dòng Xe Đáng Chú Ý</h2>
+    <div class="car-grid">
+      <div class="car" onclick="selectCar({ name: 'BMW M3', image: 'https://files01.danhgiaxe.com/YDXLwCYZ6LmQk_nb1tsEJqcHlzU=/fit-in/2048x0/20221213/image--2022-12-13t083131.583-083152.jpg', desc: 'Sedan hiệu năng cao, động cơ mạnh mẽ' })">
+        <img src="https://files01.danhgiaxe.com/YDXLwCYZ6LmQk_nb1tsEJqcHlzU=/fit-in/2048x0/20221213/image--2022-12-13t083131.583-083152.jpg" alt="BMW M3">
+        <h3>BMW M3</h3>
+        <p>Sedan hiệu năng cao, động cơ mạnh mẽ</p>
+      </div>
+      <div class="car" onclick="selectCar({ name: 'BMW M4', image: 'https://files01.danhgiaxe.com/ea5H2jx7CWf_CykSMaWQUPVf-1g=/fit-in/2048x0/20221213/image--2022-12-13t110712.290-110731.jpg', desc: 'Coupe thể thao, thiết kế ấn tượng' })">
+        <img src="https://files01.danhgiaxe.com/ea5H2jx7CWf_CykSMaWQUPVf-1g=/fit-in/2048x0/20221213/image--2022-12-13t110712.290-110731.jpg" alt="BMW M4">
+        <h3>BMW M4</h3>
+        <p>Coupe thể thao, thiết kế ấn tượng</p>
+      </div>
+      <div class="car" onclick="selectCar({ name: 'BMW M5', image: 'https://xehay.vn/uploads/images/2021/8/04/xehay-bmw-m5-27082021-5_result.jpg', desc: 'Sedan hiệu suất cao, công nghệ tiên tiến' })">
+        <img src="https://xehay.vn/uploads/images/2021/8/04/xehay-bmw-m5-27082021-5_result.jpg" alt="BMW M5">
+        <h3>BMW M5</h3>
+        <p>Sedan hiệu suất cao, công nghệ tiên tiến</p>
+      </div>
+      <div class="car" onclick="selectCar({ name: 'Mercedes CLA 45', image: 'https://vehicle-images.dealerinspire.com/3afd-110009311/W1K5J5EB4SN510132/c34f561b6717629cc6bf8c4f14c3d008.jpg', desc: 'Sedan thể thao, động cơ mạnh mẽ' })">
+        <img src="https://vehicle-images.dealerinspire.com/3afd-110009311/W1K5J5EB4SN510132/c34f561b6717629cc6bf8c4f14c3d008.jpg" alt="Mercedes CLA 45">
+        <h3>Mercedes CLA 45</h3>
+        <p>Sedan thể thao, động cơ mạnh mẽ</p>
+      </div>
+      <div class="car" onclick="selectCar({ name: 'Mercedes AMG', image: 'https://files01.danhgiaxe.com/Ch3gkrB2qSIVZXRGZanVIPoM1E0=/fit-in/1280x0/20230922/pap23_0355_fine-180537.jpg', desc: 'Mẫu xe SUV hiệu năng cao ' })">
+        <img src="https://files01.danhgiaxe.com/Ch3gkrB2qSIVZXRGZanVIPoM1E0=/fit-in/1280x0/20230922/pap23_0355_fine-180537.jpg" alt="Mercedes AMG">
+        <h3>Porsche Cayenne</h3>
+        <p>Mẫu xe SUV hiệu năng cao</p>
+      </div>
+      <div class="car" onclick="selectCar({ name: 'Nissan GTR', image: 'https://static1.cafeland.vn/cafeautoData/upload/tintuc/thitruong/2022/02/tuan-01/nissangtrnismospecialeditioncafeautovn15-1644058875.jpg', desc: 'Siêu xe Nhật Bản, tốc độ vượt trội' })">
+        <img src="https://static1.cafeland.vn/cafeautoData/upload/tintuc/thitruong/2022/02/tuan-01/nissangtrnismospecialeditioncafeautovn15-1644058875.jpg" alt="Nissan GTR">
+        <h3>Nissan GTR</h3>
+        <p>Siêu xe Nhật Bản, tốc độ vượt trội</p>
+      </div>
+      <div class="car" onclick="selectCar({ name: 'Porsche Panamera', image: 'https://xehay.vn/uploads/images/2023/11/03/xehay-panamera-251123%20(2).jpg', desc: 'Sedan sang trọng, hiệu suất cao' })">
+        <img src="https://xehay.vn/uploads/images/2023/11/03/xehay-panamera-251123%20(2).jpg" alt="Porsche Panamera">
+        <h3>Porsche Panamera</h3>
+        <p>Sedan sang trọng, hiệu suất cao</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-col">
+      <h4>Connect with us</h4>
+      <div class="footer-socials">
+        <a href="https://facebook.com/manhduyauto" target="_blank" title="Facebook" aria-label="Facebook">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" class="footer-icon">
+        </a>
+        <a href="https://zalo.me/0866684567" target="_blank" title="Zalo" aria-label="Zalo">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/zalo.svg" alt="Zalo" class="footer-icon">
+        </a>
+      </div>
+      <div class="footer-hotline">
+        📞 Hotline: <a href="tel:0866684567" style="color: white; text-decoration: none;">0866684567</a>
+      </div>
+      <div class="footer-info">
+        📧 Gmail: <a href="mailto:manhduyauto@gmail.com" style="color: white; text-decoration: none;">manhduyauto@gmail.com</a><br>
+        Địa chỉ: Hateco Xuan Phuong, Hà Nội
+      </div>
+      &copy; 2025 ManhDuy Auto. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Font Awesome cho icon -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      grabCursor: true,
+    });
+
+    function searchProduct() {
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!keyword) {
+        alert("Vui lòng nhập từ khóa để tìm kiếm.");
+        return;
+      }
+      localStorage.setItem("searchKeyword", keyword);
+      window.location.href = "sanpham.html";
+    }
+
+    function toggleLogout() {
+      const menu = document.getElementById("logoutMenu");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    function logout() {
+      if (confirm("Bạn có chắc chắn muốn đăng xuất không?")) {
+        localStorage.removeItem("loggedInUser");
+        window.location.href = "dangky.html";
+      }
+    }
+
+    function selectCar(car) {
+      localStorage.setItem("selectedCar", JSON.stringify(car));
+      window.location.href = "chitiet.html";
+    }
+
+    // Đóng dropdown khi click bên ngoài
+    window.onclick = function(event) {
+      if (!event.target.closest('.user-menu')) {
+        document.getElementById("logoutMenu").style.display = "none";
+      }
+    }
+  </script>
+  <script src="auth.js"></script>
+  <script>
+    requireLogin();
+    window.onload = showLoggedInUser;
+  </script>
+</body>
+</html>

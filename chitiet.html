@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết xe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #1f2937;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    header, footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .cart-icon {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      cursor: pointer;
+      font-size: 24px;
+    }
+
+    main {
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .car-detail-img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-right: 20px;
+    }
+
+    .item-info {
+      flex-grow: 1;
+    }
+
+    .item-info h4 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .item-info p {
+      margin-top: 5px;
+      color: #666;
+    }
+
+    .remove-btn {
+      background-color: #e53935;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background-color: #c62828;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #1f2937;
+    }
+
+    .empty {
+      text-align: center;
+      font-size: 18px;
+      padding: 30px;
+      color: #888;
+    }
+
+    .logout-dropdown {
+      display: none;
+      position: absolute;
+      top: 70px;
+      right: 20px;
+      background: white;
+      color: black;
+      padding: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .logout-dropdown a {
+      color: black;
+      text-decoration: none;
+    }
+
+    .logout-dropdown a:hover {
+      text-decoration: underline;
+    }
+
+    .price {
+      font-size: 20px;
+      color: #10b981;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .specs table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .specs td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    footer {
+      background-color: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    .footer-info {
+      margin-bottom: 10px;
+    }
+
+    .footer-social a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      color: #10b981;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ManhDuy Auto</h1>
+    <nav>
+      <a href="trangchu.html">Trang chủ</a>
+      <a href="gioithieu.html">Giới thiệu</a>
+      <a href="sanpham.html">Sản phẩm</a>
+      <a href="lienhe.html">Liên hệ</a>
+    </nav>
+    <div class="user-menu" style="position: absolute; right: 20px; top: 20px;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <div class="cart-icon" onclick="window.location.href='giohang.html'" title="Giỏ hàng">🛒</div>
+        <div class="user-name" onclick="toggleLogout()" style="cursor: pointer;">
+          <i class="fas fa-user-circle">👤</i>
+          <span id="usernameDisplay">Hội viên</span>
+        </div>
+      </div>
+      <div id="logoutMenu" class="logout-dropdown">
+        <a href="#" onclick="logout()">Đăng xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" id="carDetail">
+      <p>Không tìm thấy thông tin sản phẩm.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-info">
+      📞 Số điện thoại: <a href="tel:0866684567" style="color: white; text-decoration: none;">0866684567</a><br>
+      📧 Gmail: <a href="mailto:hainamauto@gmail.com" style="color: white; text-decoration: none;">manhduyauto@gmail.com</a><br>
+      Địa chỉ: Hateco Xuan Phuong, Hà Nội
+    </div>
+    <div class="footer-social">
+      <a href="https://zalo.me/0866684567" target="_blank" title="Zalo"><i class="fab fa-zalo"></i></a>
+      <a href="https://facebook.com/manhduyauto" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    &copy; 2025 ManhDuy Auto. All rights reserved.
+  </footer>
+
+  <script>
+    const carData = {
+      "Honda City": {
+        dongco: "1.5L DOHC i-VTEC",
+        hopso: "CVT vô cấp",
+        nhienlieu: "5.8L/100km",
+        ghe: "5 chỗ",
+        antoan: "ABS, EBD, BA, 6 túi khí",
+        congnghe: "Màn hình cảm ứng, camera lùi",
+        price: 529000000
+      },
+      "Honda CR-V": {
+        dongco: "1.5L VTEC Turbo",
+        hopso: "CVT",
+        nhienlieu: "6.9L/100km",
+        ghe: "7 chỗ",
+        antoan: "Honda Sensing, 6 túi khí",
+        congnghe: "Apple CarPlay, cảm biến lùi",
+        price: 1159000000
+      },
+      "Toyota Vios": {
+        dongco: "1.5L Dual VVT-i",
+        hopso: "CVT hoặc số sàn 5 cấp",
+        nhienlieu: "5.7L/100km",
+        ghe: "5 chỗ",
+        antoan: "ABS, EBD, BA",
+        congnghe: "Camera lùi, màn hình DVD",
+        price: 498000000
+      },
+      "Toyota Fortuner": {
+        dongco: "2.4L hoặc 2.8L Diesel",
+        hopso: "6AT hoặc 6MT",
+        nhienlieu: "7.5L/100km",
+        ghe: "7 chỗ",
+        antoan: "7 túi khí, VSC, HAC",
+        congnghe: "Cruise Control, màn hình 8 inch",
+        price: 1250000000
+      },
+      "Corolla Altis": {
+        dongco: "1.8L hoặc 2.0L",
+        hopso: "CVT",
+        nhienlieu: "6.5L/100km",
+        ghe: "5 chỗ",
+        antoan: "7 túi khí, camera lùi",
+        congnghe: "Apple CarPlay, màn hình trung tâm",
+        price: 750000000
+      },
+      "Mazda CX-5": {
+        dongco: "2.0L hoặc 2.5L SkyActiv",
+        hopso: "6AT",
+        nhienlieu: "7.1L/100km",
+        ghe: "5 chỗ",
+        antoan: "i-Activsense, 6 túi khí",
+        congnghe: "HUD, Mazda Connect",
+        price: 949000000
+      },
+      "Mazda 3": {
+        dongco: "1.5L hoặc 2.0L",
+        hopso: "6AT",
+        nhienlieu: "6.2L/100km",
+        ghe: "5 chỗ",
+        antoan: "ABS, EBD, HLA",
+        congnghe: "Màn hình 8.8 inch, HUD",
+        price: 689000000
+      },
+      "Mazda BT-50": {
+        dongco: "1.9L Diesel",
+        hopso: "6AT",
+        nhienlieu: "7.5L/100km",
+        ghe: "5 chỗ",
+        antoan: "Camera lùi, 6 túi khí",
+        congnghe: "Màn hình 9 inch, Android Auto",
+        price: 780000000
+      },
+      "Honda Brio": {
+        dongco: "1.2L i-VTEC",
+        hopso: "CVT hoặc 5MT",
+        nhienlieu: "5.4L/100km",
+        ghe: "5 chỗ",
+        antoan: "2 túi khí, ABS",
+        congnghe: "Màn hình cảm ứng",
+        price: 418000000
+      },
+      "Ford-Raptor": {
+        dongco: "2.0L Bi-Turbo Diesel",
+        hopso: "10AT",
+        nhienlieu: "9.5L/100km",
+        ghe: "5 chỗ",
+        antoan: "Cân bằng điện tử, kiểm soát địa hình",
+        congnghe: "SYNC 4, màn 12 inch",
+        price: 1350000000
+      },
+      "Toyota Raize": {
+        dongco: "1.0L Turbo",
+        hopso: "CVT",
+        nhienlieu: "5.3L/100km",
+        ghe: "5 chỗ",
+        antoan: "6 túi khí, VSC",
+        congnghe: "Màn hình 8 inch, camera lùi",
+        price: 540000000
+      },
+      "Toyota-Camry 2.0Q": {
+        dongco: "2.0L Turbo",
+        hopso: "CVT",
+        nhienlieu: "6.6L/100km",
+        ghe: "5 chỗ",
+        antoan: "6 túi khí, Toyota Safety Sense 3.0",
+        congnghe: "Màn hình 8 inch, camera lùi",
+        price: 1150000000
+      },
+      "Honda-Civic": {
+        dongco: "1.5L Turbo",
+        hopso: "CVT",
+        nhienlieu: "6.0L/100km",
+        ghe: "5 chỗ",
+        antoan: "Honda Sensing, 6 túi khí",
+        congnghe: "Apple CarPlay, màn hình 9 inch",
+        price: 730000000
+      },
+      "KIA-K5": {
+        dongco: "2.0L MPI",
+        hopso: "6AT",
+        nhienlieu: "6.8L/100km",
+        ghe: "5 chỗ",
+        antoan: "6 túi khí, ABS, ESC",
+        congnghe: "Màn hình 10.25 inch, sạc không dây",
+        price: 799000000
+      },
+      "Honda-Accord": {
+        dongco: "1.5L Turbo",
+        hopso: "CVT",
+        nhienlieu: "6.7L/100km",
+        ghe: "5 chỗ",
+        antoan: "Honda Sensing, 10 túi khí",
+        congnghe: "Màn hình 8 inch, Apple CarPlay",
+        price: 1300000000
+      },
+      "Kia-Sonet": {
+        dongco: "1.5L MPI",
+        hopso: "6AT hoặc 6MT",
+        nhienlieu: "6.0L/100km",
+        ghe: "5 chỗ",
+        antoan: "6 túi khí, ESC",
+        congnghe: "Màn hình 8 inch, camera 360",
+        price: 559000000
+      },
+      "Huyndai Santafe": {
+        dongco: "2.5L MPI",
+        hopso: "8AT",
+        nhienlieu: "7.2L/100km",
+        ghe: "7 chỗ",
+        antoan: "Huyndai SmartSense, 6 túi khí",
+        congnghe: "Màn hình 12.3 inch, Apple CarPlay",
+        price: 1100000000
+      },
+      "Mazda-Cx5": {
+        dongco: "2.0L hoặc 2.5L SkyActiv",
+        hopso: "6AT",
+        nhienlieu: "7.1L/100km",
+        ghe: "5 chỗ",
+        antoan: "i-Activsense, 6 túi khí",
+        congnghe: "HUD, Mazda Connect",
+        price: 949000000
+      },
+      "VinFast-VF9": {
+        dongco: "Động cơ điện kép",
+        hopso: "Tự động",
+        nhienlieu: "0L/100km",
+        ghe: "7 chỗ",
+        antoan: "Hệ thống ADAS, 6 túi khí",
+        congnghe: "Màn hình 15.6 inch, sạc không dây",
+        price: 1850000000
+      },
+      "Huyndai-Tucson": {
+        dongco: "1.6L Turbo",
+        hopso: "7DCT",
+        nhienlieu: "6.5L/100km",
+        ghe: "5 chỗ",
+        antoan: "Huyndai SmartSense, 6 túi khí",
+        congnghe: "Màn hình 10.25 inch, Apple CarPlay",
+        price: 950000000
+      },
+      "VinFast-VF3": {
+        dongco: "Động cơ điện",
+        hopso: "Tự động",
+        nhienlieu: "0L/100km",
+        ghe: "4 chỗ",
+        antoan: "4 túi khí, ABS",
+        congnghe: "Màn hình 10 inch",
+        price: 450000000
+      },
+      "Toyota Hilux": {
+        dongco: "2.8L Diesel",
+        hopso: "6AT",
+        nhienlieu: "7.9L/100km",
+        ghe: "5 chỗ",
+        antoan: "7 túi khí, VSC",
+        congnghe: "Màn hình 8 inch, camera lùi",
+        price: 850000000
+      },
+      "Mitsubishi Triton": {
+        dongco: "2.4L MIVEC",
+        hopso: "6AT",
+        nhienlieu: "7.6L/100km",
+        ghe: "5 chỗ",
+        antoan: "7 túi khí, ASTC",
+        congnghe: "Màn hình 9 inch, Apple CarPlay",
+        price: 750000000
+      },
+      "Isuzu D-Max": {
+        dongco: "1.9L Diesel",
+        hopso: "6AT",
+        nhienlieu: "7.0L/100km",
+        ghe: "5 chỗ",
+        antoan: "6 túi khí, ESC",
+        congnghe: "Màn hình 7 inch",
+        price: 700000000
+      },
+      "Chevrolet Colorado": {
+        dongco: "2.8L Diesel",
+        hopso: "6AT",
+        nhienlieu: "8.0L/100km",
+        ghe: "5 chỗ",
+        antoan: "6 túi khí, TCS",
+        congnghe: "Màn hình 8 inch",
+        price: 820000000
+      },
+      "Nissan Navara": {
+        dongco: "2.5L Diesel",
+        hopso: "7AT",
+        nhienlieu: "7.3L/100km",
+        ghe: "5 chỗ",
+        antoan: "6 túi khí, VDC",
+        congnghe: "Màn hình 9 inch",
+        price: 780000000
+      },
+      "Ford Ranger XLS": {
+        dongco: "2.0L Bi-Turbo Diesel",
+        hopso: "10AT",
+        nhienlieu: "7.5L/100km",
+        ghe: "5 chỗ",
+        antoan: "6 túi khí, ESC",
+        congnghe: "Màn hình 8 inch",
+        price: 700000000
+      }
+    };
+
+    const data = JSON.parse(localStorage.getItem("selectedCar"));
+    const container = document.getElementById("carDetail");
+
+    if (data) {
+      const spec = carData[data.name];
+      container.innerHTML = `
+        <img src="${data.image}" alt="${data.name}" class="car-detail-img" />
+        <h2>${data.name}</h2>
+        <p class="desc">${data.desc}</p>
+        <div class="specs">
+          <table>
+            <tr><td><strong>Động cơ:</strong></td><td>${spec?.dongco || "-"}</td></tr>
+            <tr><td><strong>Hộp số:</strong></td><td>${spec?.hopso || "-"}</td></tr>
+            <tr><td><strong>Tiêu thụ nhiên liệu:</strong></td><td>${spec?.nhienlieu || "-"}</td></tr>
+            <tr><td><strong>Ghế:</strong></td><td>${spec?.ghe || "-"}</td></tr>
+            <tr><td><strong>An toàn:</strong></td><td>${spec?.antoan || "-"}</td></tr>
+            <tr><td><strong>Công nghệ:</strong></td><td>${spec?.congnghe || "-"}</td></tr>
+          </table>
+        </div>
+        <div class="price">Giá: ${spec?.price?.toLocaleString() || "-"} VNĐ</div>
+        <div class="add-to-cart">
+          <button onclick="addToCart()">🛒</button>
+        </div>
+      `;
+    }
+
+    function addToCart() {
+      const username = localStorage.getItem("loggedInUser");
+      if (!username) {
+        alert("Vui lòng đăng nhập để thêm vào giỏ hàng!");
+        return;
+      }
+      const cartKey = `cart_${username}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      const exists = cart.find(c => c.name === data.name);
+      if (!exists) {
+        cart.push(data);
+        localStorage.setItem(cartKey, JSON.stringify(cart));
+        alert("Đã thêm vào giỏ hàng!");
+      } else {
+        alert("Sản phẩm đã có trong giỏ hàng.");
+      }
+    }
+
+    function toggleLogout() {
+      const menu = document.getElementById("logoutMenu");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+  </script>
+  <script src="auth.js"></script>
+  <script>
+    requireLogin();
+    window.onload = showLoggedInUser;
+  </script>
+</body>
+</html>

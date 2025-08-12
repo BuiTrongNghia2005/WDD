@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #1f2937;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .user-menu {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: inline-block;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .user-name {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      gap: 8px;
+    }
+
+    .user-name i {
+      font-size: 18px;
+    }
+
+    .logout-dropdown {
+      display: none;
+      position: absolute;
+      top: 35px;
+      right: 0;
+      background-color: #fff;
+      color: black;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .logout-dropdown a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .logout-dropdown a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .cart-icon {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-right: 20px;
+    }
+
+    .item-info {
+      flex-grow: 1;
+    }
+
+    .item-info h4 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .item-info p {
+      margin-top: 5px;
+      color: #666;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      margin-right: 20px;
+    }
+
+    .quantity-btn {
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .quantity-btn:hover {
+      background-color: #059669;
+    }
+
+    .quantity-input {
+      width: 50px;
+      text-align: center;
+      margin: 0 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 5px;
+    }
+
+    .remove-btn {
+      background-color: #e53935;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background-color: #c62828;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #1f2937;
+    }
+
+    .checkout-btn {
+      display: block;
+      margin-top: 20px;
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 200px;
+    }
+
+    .checkout-btn:hover {
+      background-color: #059669;
+    }
+
+    .empty {
+      text-align: center;
+      font-size: 18px;
+      padding: 30px;
+      color: #888;
+    }
+
+    .order-confirmation {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e0f2e9;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .history-section {
+      margin-top: 40px;
+    }
+
+    .history-section h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .order-item {
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .order-item h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .order-item p {
+      margin-bottom: 5px;
+    }
+
+    .order-products {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ManhDuy Auto</h1>
+    <nav>
+      <a href="trangchu.html">Trang chủ</a>
+      <a href="gioithieu.html">Giới thiệu</a>
+      <a href="sanpham.html">Sản phẩm</a>
+      <a href="lienhe.html">Liên hệ</a>
+    </nav>
+    <div class="user-menu">
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <div class="cart-icon" onclick="window.location.href='giohang.html'" title="Giỏ hàng">🛒</div>
+        <div class="user-name" onclick="toggleLogout()">
+          <i class="fas fa-user-circle">👤</i>
+          <span id="usernameDisplay">Hội viên</span>
+        </div>
+      </div>
+      <div id="logoutMenu" class="logout-dropdown">
+        <a href="#" onclick="logout()">Đăng xuất</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container" id="cartContainer">
+      <!-- Nội dung giỏ hàng render ở đây -->
+    </div>
+    <div class="container history-section" id="orderHistory">
+      <h2>Lịch sử đơn hàng</h2>
+      <!-- Nội dung lịch sử đơn hàng render ở đây -->
+    </div>
+  </main>
+  <footer>
+    <div class="footer-info">
+      📞 Số điện thoại: <a href="tel:0866688868" style="color: white; text-decoration: none;">0866684567</a><br>
+      📧 Gmail: <a href="mailto:hainamauto@gmail.com" style="color: white; text-decoration: none;">manhduyauto@gmail.com</a><br>
+      Địa chỉ: Hateco Xuan Phuong, Hà Nội
+    </div>
+    <div class="footer-social">
+      <a href="https://zalo.me/0866684567" target="_blank" title="Zalo"><i class="fab fa-zalo"></i></a>
+      <a href="https://facebook.com/manhduyauto" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    &copy; 2025 ManhDuy Auto. All rights reserved.
+  </footer>
+
+  <script>
+    // Dữ liệu giá từ carData (tương thích với chitiet.html)
+    const carData = {
+      "Honda City": { price: 529000000 },
+      "Honda CR-V": { price: 1159000000 },
+      "Toyota Vios": { price: 498000000 },
+      "Toyota Fortuner": { price: 1250000000 },
+      "Corolla Altis": { price: 750000000 },
+      "Mazda CX-5": { price: 949000000 },
+      "Mazda 3": { price: 689000000 },
+      "Mazda BT-50": { price: 780000000 },
+      "Honda Brio": { price: 418000000 },
+      "Ford-Raptor": { price: 1350000000 },
+      "Toyota Raize": { price: 540000000 },
+      "Toyota-Camry 2.0Q": { price: 1150000000 },
+      "Honda-Civic": { price: 730000000 },
+      "KIA-K5": { price: 799000000 },
+      "Honda-Accord": { price: 1300000000 },
+      "Kia-Sonet": { price: 559000000 },
+      "Huyndai Santafe": { price: 1100000000 },
+      "Mazda-Cx5": { price: 949000000 },
+      "VinFast-VF9": { price: 1850000000 },
+      "Huyndai-Tucson": { price: 950000000 },
+      "VinFast-VF3": { price: 450000000 },
+      "Toyota Hilux": { price: 850000000 },
+      "Mitsubishi Triton": { price: 750000000 },
+      "Isuzu D-Max": { price: 700000000 },
+      "Chevrolet Colorado": { price: 820000000 },
+      "Nissan Navara": { price: 780000000 },
+      "Ford Ranger XLS": { price: 700000000 }
+    };
+
+    function renderCart() {
+      const username = localStorage.getItem("loggedInUser");
+      if (!username) {
+        document.getElementById("cartContainer").innerHTML = "<p class='empty'>Vui lòng đăng nhập để xem giỏ hàng.</p>";
+        renderOrderHistory();
+        return;
+      }
+      const cartKey = `cart_${username}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      const container = document.getElementById("cartContainer");
+
+      if (cart.length === 0) {
+        container.innerHTML = "<p class='empty'>Giỏ hàng của bạn đang trống.</p>";
+      } else {
+        let total = 0;
+        container.innerHTML = "";
+
+        cart.forEach((item, index) => {
+          const price = carData[item.name]?.price || 0;
+          const quantity = item.quantity || 1; // Mặc định số lượng là 1 nếu chưa có
+          const itemTotal = price * quantity;
+          total += itemTotal;
+
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div class="item-info">
+              <h4>${item.name}</h4>
+              <p>Giá: ${price.toLocaleString()} VNĐ</p>
+            </div>
+            <div class="quantity-controls">
+              <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+              <input type="number" class="quantity-input" value="${quantity}" min="1" readonly>
+              <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${index})">Xóa</button>
+          `;
+
+          container.appendChild(div);
+        });
+
+        const totalDiv = document.createElement("div");
+        totalDiv.className = "total";
+        totalDiv.textContent = "Tổng cộng: " + total.toLocaleString() + " VNĐ";
+        container.appendChild(totalDiv);
+
+        const checkoutBtn = document.createElement("button");
+        checkoutBtn.className = "checkout-btn";
+        checkoutBtn.textContent = "Đặt hàng";
+        checkoutBtn.onclick = placeOrder;
+        container.appendChild(checkoutBtn);
+
+        const confirmationDiv = document.createElement("div");
+        confirmationDiv.className = "order-confirmation";
+        confirmationDiv.id = "orderConfirmation";
+        container.appendChild(confirmationDiv);
+      }
+
+      renderOrderHistory();
+    }
+
+    function updateQuantity(index, change) {
+      const username = localStorage.getItem("loggedInUser");
+      if (!username) return;
+      const cartKey = `cart_${username}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      if (index >= 0 && index < cart.length) {
+        cart[index].quantity = (cart[index].quantity || 1) + change;
+        if (cart[index].quantity < 1) cart[index].quantity = 1; // Giới hạn số lượng tối thiểu là 1
+        localStorage.setItem(cartKey, JSON.stringify(cart));
+        renderCart();
+      }
+    }
+
+    function removeItem(index) {
+      const username = localStorage.getItem("loggedInUser");
+      if (!username) return;
+      const cartKey = `cart_${username}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      cart.splice(index, 1);
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      renderCart();
+    }
+
+    function toggleLogout() {
+      const menu = document.getElementById("logoutMenu");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    function logout() {
+      if (confirm("Bạn có chắc chắn muốn đăng xuất không?")) {
+        localStorage.removeItem("loggedInUser");
+        window.location.href = "dangky.html";
+      }
+    }
+
+    function placeOrder() {
+      const username = localStorage.getItem("loggedInUser");
+      if (!username) {
+        alert("Vui lòng đăng nhập để đặt hàng!");
+        return;
+      }
+      const cartKey = `cart_${username}`;
+      const ordersKey = `orders_${username}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      if (cart.length === 0) {
+        alert("Giỏ hàng trống, không thể đặt hàng!");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + (carData[item.name]?.price || 0) * (item.quantity || 1), 0);
+      const now = new Date();
+      const orderTime = now.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+
+      const order = {
+        time: orderTime,
+        items: cart.map(item => ({ ...item, quantity: item.quantity || 1 })),
+        total: total
+      };
+
+      const orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+      orders.push(order);
+      localStorage.setItem(ordersKey, JSON.stringify(orders));
+
+      const confirmation = document.getElementById("orderConfirmation");
+      confirmation.style.display = "block";
+      confirmation.innerHTML = `
+        <h3>Đặt hàng thành công!</h3>
+        <p>Thời gian: ${orderTime}</p>
+        <p>Tổng giá: ${total.toLocaleString()} VNĐ</p>
+        <p>Cảm ơn bạn, chúng tôi sẽ liên hệ để xác nhận đơn hàng.</p>
+      `;
+
+      // Xóa giỏ hàng sau khi đặt thành công
+      localStorage.setItem(cartKey, JSON.stringify([]));
+      setTimeout(() => {
+        confirmation.style.display = "none";
+        renderCart();
+      }, 5000); // Ẩn thông báo sau 5 giây
+    }
+
+    function renderOrderHistory() {
+      const username = localStorage.getItem("loggedInUser");
+      if (!username) {
+        return;
+      }
+      const ordersKey = `orders_${username}`;
+      const orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+      const historyContainer = document.getElementById("orderHistory");
+
+      if (orders.length === 0) {
+        historyContainer.innerHTML = "<h2>Lịch sử đơn hàng</h2><p class='empty'>Chưa có đơn hàng nào.</p>";
+        return;
+      }
+
+      historyContainer.innerHTML = "<h2>Lịch sử đơn hàng</h2>";
+
+      orders.forEach(order => {
+        const orderDiv = document.createElement("div");
+        orderDiv.className = "order-item";
+        orderDiv.innerHTML = `
+          <h3>Đơn hàng ngày ${order.time}</h3>
+          <p>Tổng giá: ${order.total.toLocaleString()} VNĐ</p>
+          <ul class="order-products">
+            ${order.items.map(item => `<li>${item.name} x${item.quantity || 1} - ${ (carData[item.name]?.price || 0).toLocaleString() } VNĐ</li>`).join('')}
+          </ul>
+        `;
+        historyContainer.appendChild(orderDiv);
+      });
+    }
+
+    window.onclick = function(event) {
+      if (!event.target.closest('.user-menu')) {
+        document.getElementById("logoutMenu").style.display = "none";
+      }
+    }
+
+    renderCart();
+  </script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script src="auth.js"></script>
+  <script>
+    requireLogin();
+    window.onload = showLoggedInUser;
+  </script>
+</body>
+</html>

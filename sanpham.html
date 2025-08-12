@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sản phẩm - ManhDuy Auto</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header, footer {
+      background-color: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    header {
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+    
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .category-menu {
+      margin-bottom: 20px;
+    }
+
+    .category-menu a {
+      display: inline-block;
+      margin: 0 8px;
+      padding: 8px 16px;
+      background: #e5e5e5;
+      border-radius: 20px;
+      color: #333;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .category-menu a:hover {
+      background-color: #10b981;
+      color: white;
+    }
+    
+
+    .search-bar {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 300px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: 100%; /* ngay bên dưới input */
+      left: 0;
+      width: 100%;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-top: none;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 150px;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .suggestions div {
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .suggestions div:hover {
+      background-color: #eee;
+    }
+
+    .car-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .car {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      width: 260px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .car:hover {
+      transform: scale(1.05);
+    }
+
+    .car img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .logout-dropdown {
+      display: none;
+      position: absolute;
+      top: 70px;
+      right: 20px;
+      background: white;
+      color: black;
+      padding: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    .logout-dropdown a {
+      color: black;
+      text-decoration: none;
+    }
+    .logout-dropdown a:hover {
+      text-decoration: underline;
+    }
+
+    /* Bố cục header mới */
+    header .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    header .logo-nav {
+      text-align: center;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    header .cart-icon {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    header .user-name {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header .user-name i {
+      font-size: 18px;
+    }
+    footer {
+      background-color: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    .footer-info {
+      margin-bottom: 10px;
+    }
+
+    .footer-social a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      color: #10b981;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <!-- Logo và menu -->
+      <div class="logo-nav">
+        <h1>ManhDuy Auto</h1>
+        <nav>
+          <a href="trangchu.html">Trang Chủ</a>
+          <a href="gioithieu.html">Giới thiệu</a>
+          <a href="sanpham.html">Sản phẩm</a>
+          <a href="lienhe.html">Liên hệ</a>
+        </nav>
+      </div>
+
+      <!-- User menu và giỏ hàng -->
+      <div class="user-menu">
+        <div class="cart-icon" onclick="window.location.href='giohang.html'" title="Giỏ hàng">🛒</div>
+        <div class="user-name" onclick="toggleLogout()">
+          <i class="fas fa-user-circle">👤</i>
+          <span id="usernameDisplay">Hội viên</span>
+        </div>
+        <div id="logoutMenu" class="logout-dropdown">
+          <a href="#" onclick="logout()">Đăng xuất</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section">
+      <h2>Dòng xe nổi bật</h2>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên xe...">
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+
+      <div class="category-menu">
+        <a href="#" onclick="filterCars('all')">Tất cả</a>
+        <a href="#" onclick="filterCars('sedan')">Sedan</a>
+        <a href="#" onclick="filterCars('suv')">SUV</a>
+        <a href="#" onclick="filterCars('pickup')">Bán tải</a>
+        <a href="#" onclick="filterCars('hatchback')">Hatchback</a>
+        <a href="#" onclick="filterCars('crossover')">Crossover</a>
+      </div>
+
+      <div id="carGrid" class="car-grid"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-info">
+      📞 Số điện thoại: <a href="tel:0866684567" style="color: white; text-decoration: none;">0866684567</a><br>
+      📧 Gmail: <a href="mailto:manhduyauto@gmail.com" style="color: white; text-decoration: none;">manhduyauto@gmail.com</a><br>
+      Địa chỉ: Hateco Xuan Phuong, Hà Nội
+    </div>
+    <div class="footer-social">
+      <a href="https://zalo.me/0866684567" target="_blank" title="Zalo"><i class="fab fa-zalo"></i></a>
+      <a href="https://facebook.com/manhduyauto" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    &copy; 2025 ManhDuy Auto. All rights reserved.
+  </footer>
+
+  <script>
+    const cars = [
+      { name: "Honda City", type: "sedan", image: "https://hondamydinh.net/wp-content/uploads/2023/04/Honda-city-2023-ngoai-that-e1680744789168.jpg", desc: "Xe sedan cỡ nhỏ, tiết kiệm nhiên liệu" },
+      { name: "Honda CR-V", type: "suv", image: "https://tinyurl.com/4udpsf5y", desc: "SUV 5+2 chỗ, thiết kế hiện đại" },
+      { name: "Toyota Vios", type: "sedan", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIC7CjX7yPvSZyn8IFQOWDa_7RRO6hldJMRA&s", desc: "Dòng xe quốc dân, bền bỉ" },
+      { name: "Toyota Fortuner", type: "suv", image: "https://phucvietauto.com/wp-content/uploads/2023/03/Thong-so-xe-Toyota-Fortuner-2023.jpg", desc: "Xe SUV mạnh mẽ cho gia đình" },
+      { name: "Corolla Altis", type: "sedan", image: "https://toyotacanthoninhkieu.vn/wp-content/uploads/2025/01/Toyota-Corolla-Altis-gia-xe-lan-banh-2.jpg", desc: "Thiết kế sang trọng, vận hành mượt mà" },
+      { name: "Mazda CX-5", type: "crossover", image: "https://mazdathaibinh.com/wp-content/uploads/Mazda-CX5-2.webp", desc: "Công nghệ hiện đại, nội thất tinh tế" },
+      { name: "Mazda 3", type: "sedan", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-UjBYU7vVT7wVJ73nobAWcyT-6AIWvLkZxg&s", desc: "Sedan sang trọng, giá hợp lý" },
+      { name: "Mazda BT-50", type: "pickup", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRh9-v1CQ_SWJQc6cN8pLb5-hApf18VmQBKnA&s", desc: "Xe bán tải đa năng" },
+      { name: "Honda Brio", type: "hatchback", image: "https://hondaotokimthanh.com.vn/files/news/co-nen-mua-honda-brio-2021-khong-djyi0mvk.jpg", desc: "Xe hatchback nhỏ gọn" },
+      { name: "Ford-Raptor", type: "pickup", image: "https://phoquangford.com.vn/upload/tour/652360853874_icon.jpg", desc: "Xe nửa tải cực chất" },
+      { name: "Toyota Raize", type: "crossover", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL1os4IGADwMZSEeMHag4A6Sy4LmxFRoKbSQ&s", desc: "SUV đô thị trẻ trung" },
+      { name: "Toyota-Camry 2.0Q", type: "sedan", image: "https://drive.gianhangvn.com/image/toyota-camry-2-0g-phien-ban-2021-1691762j22961.jpg", desc: "Xe Sedan sang trọng dành cho các chủ tịch" },
+      { name: "Honda-Civic", type: "sedan", image: "https://www.carpro.com/hs-fs/hubfs/2025-honda-civic-si.jpg?width=1020&name=2025-honda-civic-si.jpg", desc: "Xe Sedan dành cho các dân chơi gõ đầu Porsche" },
+      { name: "KIA-K5", type: "sedan", image: "https://xeducvinh.vn/wp-content/uploads/2023/09/ho-thue-xe-kia-k5.jpg", desc: "KIA K5 là mẫu xe Sedan “Fastback” thể thao thế hệ mới trong nhóm K series" },
+      { name: "Honda-Accord", type: "sedan", image: "https://hondamydinh.net/wp-content/uploads/2023/09/Tong-Quan-honda-Accord-2024-1.jpg", desc: "Mẫu Sedan phân khúc hạng sang của nhà Honda" },
+      { name: "Kia-Sonet", type: "suv", image: "https://drive.gianhangvn.com/image/9ox2wdh-2643120j32584.jpg", desc: "Mẫu xe Sedan phân khúc gia đình tiện lợi, đẹp trẻ trung" },
+      { name: "Huyndai Santafe", type: "suv", image: "https://hyundaivinhnghean.com/wp-content/uploads/2021/08/hyundai-santafe-2-5-exclusive.jpg", desc: "Mẫu suv gia đình quốc dân, form mới thêm trẻ trung sang trọng" },
+      { name: "Mazda-Cx5", type: "suv", image: "https://drive.gianhangvn.com/image/2667768-2676321j33501.jpg", desc: "Mazda CX-5 là mẫu SUV 5 chỗ bán chạy top đầu ở thị trường VN, do hãng Mazda (Nhật Bản) sản xuất" },
+      { name: "VinFast-VF9", type: "suv", image: "https://drive.gianhangvn.com/image/bazgpvu-2228217j32314.jpg", desc: "VF9 là mẫu SUV điện cỡ lớn do tập đoàn VinFast (Việt Nam) lắp ráp và sản xuất" },
+      { name: "Huyndai-Tucson", type: "suv", image: "https://hyundaitruongchinh.com.vn/wp-content/uploads/2025/03/new-tucson-bai-viet-anh-3-2fa4w7f.webp", desc: "Hyundai Tucson là mẫu SUV 5 chỗ hạng C đến từ Hàn Quốc" },
+      { name: "VinFast-VF3", type: "suv", image: "https://vcdn1-vnexpress.vnecdn.net/2025/03/04/a9-1741054459-1741054572.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=TfI_yqK_P0Rw-_DEulSziA", desc: "Mẫu SUV mini đô thị đang hot gần đây (Bé 3)" },
+      { name: "Toyota Hilux", type: "pickup", image: "https://toyotatayninh.com.vn/wp-content/uploads/2024/09/Toyota-Hilux.jpg", desc: "Hiệu năng bền bỉ, thiết kế mạnh mẽ, phù hợp mọi địa hình" },
+      { name: "Mitsubishi Triton", type: "pickup", image: "https://khuyenmaimitsu.com/domains/khuyenmaimitsu.com/files/new_triton_athlete_info_ngoai_th.jpg", desc: "Kiểu dáng Dynamic Shield, vận hành linh hoạt" },
+      { name: "Isuzu D-Max", type: "pickup", image: "https://isuzuviethai.com/wp-content/uploads/2025/01/xe-ban-tai-isuzu-dmax-type-z-2025-02.jpg", desc: "Bán tải tiết kiệm nhiên liệu, động cơ bền bỉ" },
+      { name: "Chevrolet Colorado", type: "pickup", image: "https://tinbanxe.vn/uploads/tin-tuc/08-2022/chevrolet-colorado-2023-tinbanxe-1.jpg", desc: "Quái vật bán tải Mỹ, thiết kế cơ bắp, động cơ mạnh mẽ" },
+      { name: "Nissan Navara", type: "pickup", image: "https://cdn.renderhub.com/ea09studio/2024-nissan-navara/2024-nissan-navara-01.jpg", desc: "Kiểu dáng hiện đại, hệ thống treo êm ái, vận hành ổn định" },
+      { name: "Ford Ranger XLS", type: "pickup", image: "https://drive.gianhangvn.com/image/ford-ranger-xls-at-7-2422033j30277.jpg", desc: "Bán tải phổ thông của Ford, đa dụng và hiện đại" }
+    ];
+
+    function renderCars(list) {
+      const grid = document.getElementById('carGrid');
+      grid.innerHTML = "";
+      list.forEach(car => {
+        const div = document.createElement('div');
+        div.className = `car ${car.type}`;
+        div.innerHTML = `
+          <img src="${car.image}" alt="${car.name}">
+          <h3>${car.name}</h3>
+          <p>${car.desc}</p>
+        `;
+        div.onclick = () => {
+          localStorage.setItem("selectedCar", JSON.stringify(car));
+          window.location.href = "chitiet.html";
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    function filterCars(type) {
+      if (type === 'all') {
+        renderCars(cars);
+      } else {
+        renderCars(cars.filter(car => car.type === type));
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", function () {
+      const input = this.value.toLowerCase();
+      const suggestBox = document.getElementById("suggestions");
+      suggestBox.innerHTML = "";
+      if (!input) return;
+      cars.filter(car => car.name.toLowerCase().includes(input)).forEach(car => {
+        const div = document.createElement("div");
+        div.textContent = car.name;
+        div.onclick = () => {
+          document.getElementById("searchInput").value = car.name;
+          suggestBox.innerHTML = "";
+          localStorage.setItem("selectedCar", JSON.stringify(car));
+          window.location.href = "chitiet.html";
+        };
+        suggestBox.appendChild(div);
+      });
+    });
+    function toggleLogout() {
+      const menu = document.getElementById("logoutMenu");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    window.onload = () => filterCars("all");
+  </script>
+  <script src="auth.js"></script>
+  <script>
+    requireLogin();
+    window.onload = showLoggedInUser;
+  </script>
+</body>
+</html>

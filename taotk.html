@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký - ManhDuy Auto</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background-color: #f4f4f4; color: #333; min-height: 100vh; display: flex; flex-direction: column; }
+    header, footer { background-color: #1f2937; color: white; text-align: center; padding: 20px; }
+    nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    .register-box {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    .register-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .register-box button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    footer {
+      background-color: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    .footer-info {
+      margin-bottom: 10px;
+    }
+
+    .footer-social a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      color: #10b981;
+    }
+    .register-btn { background-color: #10b981; color: white; }
+    .login-btn { background-color: #1f2937; color: white; }
+    .register-box button:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ManhDuy Auto</h1>
+    <nav>
+      <a href="#" onclick="checkLogin('trangchu.html')">Trang Chủ</a>
+      <a href="#" onclick="checkLogin('sanpham.html')">Sản phẩm</a>
+      <a href="#" onclick="checkLogin('lienhe.html')">Liên hệ</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="register-box">
+      <h2>Đăng ký tài khoản</h2>
+      <form id="registerForm">
+        <input type="text" id="fullname" placeholder="Họ và tên" required>
+        <input type="tel" id="phone" placeholder="Số điện thoại" required>
+        <input type="email" id="email" placeholder="Gmail" required>
+        <input type="text" id="address" placeholder="Địa chỉ" required>
+        <input type="text" id="username" placeholder="Tên đăng nhập" required>
+        <input type="password" id="password" placeholder="Mật khẩu" required>
+        <input type="password" id="confirm" placeholder="Nhắc lại mật khẩu" required>
+        <button type="submit" class="register-btn">Tạo tài khoản</button>
+      </form>
+      <a href="weboto.html"><button class="login-btn">Quay lại Đăng nhập</button></a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-info">
+      📞 Số điện thoại: <a href="tel:0866684567" style="color: white; text-decoration: none;">0866684567</a><br>
+      📧 Gmail: <a href="mailto:manhduyauto@gmail.com" style="color: white; text-decoration: none;">manhduyauto@gmail.com</a><br>
+      Địa chỉ: Hateco Xuan Phuong, Hà Nội
+    </div>
+    <div class="footer-social">
+      <a href="https://zalo.me/0866684567" target="_blank" title="Zalo"><i class="fab fa-zalo"></i></a>
+      <a href="https://facebook.com/manhduyauto" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    &copy; 2025 ManhDuy Auto. All rights reserved.
+  </footer>
+
+  <script>
+    function checkLogin(link) {
+      if (!localStorage.getItem("loggedIn")) {
+        alert("Bạn cần đăng nhập trước khi truy cập mục này.");
+        return;
+      }
+      window.location.href = link;
+    }
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const fullname = document.getElementById("fullname").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+      // Kiểm tra mật khẩu khớp
+      if (password !== confirm) {
+        alert("Mật khẩu không khớp.");
+        return;
+      }
+      // Kiểm tra độ dài mật khẩu
+      if (password.length < 6) {
+        alert("Mật khẩu phải có ít nhất 6 ký tự.");
+        return;
+      }
+      // Kiểm tra mật khẩu có ít nhất 1 ký tự đặc biệt và 1 chữ cái in hoa
+      const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/;
+      const upperCaseRegex = /[A-Z]/;
+      if (!specialCharRegex.test(password)) {
+        alert("Mật khẩu phải chứa ít nhất 1 ký tự đặc biệt (ví dụ: !@#$%^&*).");
+        return;
+      }
+      if (!upperCaseRegex.test(password)) {
+        alert("Mật khẩu phải chứa ít nhất 1 chữ cái in hoa.");
+        return;
+      }
+      // Kiểm tra định dạng email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert("Vui lòng nhập email hợp lệ.");
+        return;
+      }
+      // Kiểm tra định dạng số điện thoại (10 chữ số, bắt đầu bằng 0)
+      const phoneRegex = /^0\d{9}$/;
+      if (!phoneRegex.test(phone)) {
+        alert("Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.");
+        return;
+      }
+      // Kiểm tra username và email trùng lặp
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      if (users.some(user => user.username === username)) {
+        alert("Tên đăng nhập đã được sử dụng.");
+        return;
+      }
+      if (users.some(user => user.email === email)) {
+        alert("Email đã được sử dụng.");
+        return;
+      }
+      // Lưu thông tin người dùng
+      const user = { fullname, phone, email, address, username, password };
+      users.push(user);
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("Đăng ký thành công! Vui lòng đăng nhập.");
+      window.location.href = "weboto.html";
+    });
+  </script>
+</body>
+</html>
